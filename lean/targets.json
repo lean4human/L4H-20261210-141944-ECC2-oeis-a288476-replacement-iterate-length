@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-141944-ECC2-oeis-a288476-replacement-iterate-length",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $w_0=\\texttt{00}$. To obtain $w_{n+1}$ from $w_n$, scan $w_n$ from left to right. When the next two symbols are $\\texttt{00}$, consume both and emit $\\texttt{0101}$. When the next symbol is $\\texttt{1}$, consume it and emit $\\texttt{011}$. Otherwise, copy the next $\\texttt{0}$ and advance one position. Each pass reads only the symbols of $w_n$.\n\nIndependently, let $(a_n)_{n\\ge 0}$ be the integer sequence given by $a_0=2$, $a_1=4$, $a_2=8$, and\n\n$$a_{n+3}=a_{n+2}+4a_{n+1}-2a_n \\qquad (n\\ge 0).$$\n\nKimberling conjectured that $|w_n|=a_n$ for every $n\\ge 0$, where $|w_n|$ counts all symbols of $w_n$.",
+          "title": "Kimberling’s replacement-iterate length conjecture (OEIS A288476)",
+          "value": "The equality identifies the length of each word produced by the replacement rules with a term of an independently defined integer sequence."
+        },
+        "zh": {
+          "statement": "令 $w_0=\\texttt{00}$。从左到右扫描 $w_n$ 得到 $w_{n+1}$。若接下来的两个符号为 $\\texttt{00}$，则读过这两个符号，输出 $\\texttt{0101}$。若下一个符号为 $\\texttt{1}$，则读过该符号，输出 $\\texttt{011}$。其余情形下，照抄下一个 $\\texttt{0}$ 并向前移动一位。每一轮只读取 $w_n$ 的符号。\n\n另定义整数数列 $(a_n)_{n\\ge 0}$，初值为 $a_0=2$、$a_1=4$、$a_2=8$，并满足\n\n$$a_{n+3}=a_{n+2}+4a_{n+1}-2a_n \\qquad (n\\ge 0).$$\n\n金伯林猜想，对每个 $n\\ge 0$ 都有 $|w_n|=a_n$，其中 $|w_n|$ 是 $w_n$ 的符号总数。",
+          "title": "金伯林的替换迭代长度猜想（OEIS A288476）",
+          "value": "这条等式把替换规则生成的各个词的长度与独立定义的整数数列逐项对应起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "OEIS A288476, revision 8, COMMENTS (%C), the sentence beginning “Conjecture:  a(n) is the number of letters”. The recurrence and initial values are in FORMULA (%F), and OFFSET (%O) gives first index 0.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling proposed the length equality in OEIS A288476. TrureTuring proved it at all nonnegative indices in D5.S1.Words.KimberlingA288476Length.result at 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+        "revision": "5b63ebf1a7565f93234c997064267b57b836ac4a",
+        "sha256": "24c106c0e82aca7e0669353787606549b278a4fc1f81cea7f4b31456604db2c6"
+      },
+      "state": "preparing",
+      "target_digest": "676478672621e5c1ef698742f7fca865ca011f6616cb3ad38734e27b24210985"
+    }
+  }
 }
