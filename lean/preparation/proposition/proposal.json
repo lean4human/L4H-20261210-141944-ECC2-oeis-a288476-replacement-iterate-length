@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $w_0=\\texttt{00}$. To obtain $w_{n+1}$ from $w_n$, scan $w_n$ from left to right.",
+      "id": "seed-and-iteration",
+      "lean_fragment": "def KimberlingA288476Target.word (n : ℕ) : List Bool :=\n  KimberlingA288476Target.scan^[n] [false, false]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When the next two symbols are $\\texttt{00}$, consume both and emit $\\texttt{0101}$. When the next symbol is $\\texttt{1}$, consume it and emit $\\texttt{011}$. Otherwise, copy the next $\\texttt{0}$ and advance one position. Each pass reads only the symbols of $w_n$.",
+      "id": "one-pass",
+      "lean_fragment": "def KimberlingA288476Target.scan : List Bool → List Bool\n  | [] => []\n  | false :: false :: tail => [false, true, false, true] ++ KimberlingA288476Target.scan tail\n  | true :: tail => [false, true, true] ++ KimberlingA288476Target.scan tail\n  | false :: tail => false :: KimberlingA288476Target.scan tail",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Independently, let $(a_n)_{n\\ge 0}$ be the integer sequence given by $a_0=2$, $a_1=4$, $a_2=8$, and",
+      "id": "initial-terms",
+      "lean_fragment": "noncomputable def KimberlingA288476Target.sequence : ℕ → ℤ :=\n  KimberlingA288476Target.recurrence.mkSol ![2, 4, 8]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a_{n+3}=a_{n+2}+4a_{n+1}-2a_n \\qquad (n\\ge 0).$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "def KimberlingA288476Target.recurrence : LinearRecurrence ℤ := ⟨3, ![-2, 4, 1]⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kimberling conjectured that $|w_n|=a_n$ for every $n\\ge 0$, where $|w_n|$ counts all symbols of $w_n$.",
+      "id": "universal-length-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ((KimberlingA288476Target.word n).length : ℤ) = KimberlingA288476Target.sequence n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b63ebf1a7565f93234c997064267b57b836ac4a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target models a single scan on lists of Booleans, iterates the scan from the fixed word 00, and states the resulting integer length equality for all natural indices.",
+      "credit": "Clark Kimberling posed the conjecture in OEIS A288476. The later TrureTuring result D5.S1.Words.KimberlingA288476Length.result proves the entire length statement at revision 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "The conjecture compares lengths obtained from a literal binary replacement process with an integer sequence defined independently by a short recurrence.",
+      "statement": "Let $w_0=\\texttt{00}$. To obtain $w_{n+1}$ from $w_n$, scan $w_n$ from left to right. When the next two symbols are $\\texttt{00}$, consume both and emit $\\texttt{0101}$. When the next symbol is $\\texttt{1}$, consume it and emit $\\texttt{011}$. Otherwise, copy the next $\\texttt{0}$ and advance one position. Each pass reads only the symbols of $w_n$.\n\nIndependently, let $(a_n)_{n\\ge 0}$ be the integer sequence given by $a_0=2$, $a_1=4$, $a_2=8$, and\n\n$$a_{n+3}=a_{n+2}+4a_{n+1}-2a_n \\qquad (n\\ge 0).$$\n\nKimberling conjectured that $|w_n|=a_n$ for every $n\\ge 0$, where $|w_n|$ counts all symbols of $w_n$.",
+      "title": "Kimberling’s replacement-iterate length conjecture (OEIS A288476)"
+    },
+    "zh": {
+      "contribution": "Lean 用布尔列表表示二进制词，从固定初始词开始逐轮扫描，并对所有自然数下标陈述词长与递推项的整数等式。",
+      "credit": "克拉克·金伯林在 OEIS A288476 提出长度猜想。TrureTuring 固定版本中的定理 D5.S1.Words.KimberlingA288476Length.result 给出完整的全下标证明。",
+      "motivation": "这个猜想把二进制词逐轮替换后得到的长度，与一条通过低阶递推独立定义的整数数列逐项比较。",
+      "statement": "令 $w_0=\\texttt{00}$。从左到右扫描 $w_n$ 得到 $w_{n+1}$。若接下来的两个符号为 $\\texttt{00}$，则读过这两个符号，输出 $\\texttt{0101}$。若下一个符号为 $\\texttt{1}$，则读过该符号，输出 $\\texttt{011}$。其余情形下，照抄下一个 $\\texttt{0}$ 并向前移动一位。每一轮只读取 $w_n$ 的符号。\n\n另定义整数数列 $(a_n)_{n\\ge 0}$，初值为 $a_0=2$、$a_1=4$、$a_2=8$，并满足\n\n$$a_{n+3}=a_{n+2}+4a_{n+1}-2a_n \\qquad (n\\ge 0).$$\n\n金伯林猜想，对每个 $n\\ge 0$ 都有 $|w_n|=a_n$，其中 $|w_n|$ 是 $w_n$ 的符号总数。",
+      "title": "金伯林的替换迭代长度猜想（OEIS A288476）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141944-ECC2-oeis-a288476-replacement-iterate-length",
+  "review_scope": {
+    "boundary_cases": "The word at index zero is 00. A pass on empty input returns the empty word, and an unmatched leading or trailing zero is copied. Initial terms occupy indices zero, one and two and the recurrence computes the term at index three first.",
+    "correspondence": {
+      "conclusion": "For every natural index, the total length of the word after that many passes, coerced to an integer, is the corresponding term of the independent recurrence.",
+      "correspondence": "Clause pairs use verbatim spans in the frozen README and Target.lean for the seed and iteration, one pass, initial values, recurrence, and universal length equality. The independent source check used the captured OEIS text and the documented replacement program.",
+      "definitions": "The binary scan consumes matched original input from left to right and preserves an unmatched zero. Function iteration defines the words. LinearRecurrence.mkSol independently defines the integer sequence from the indicated coefficients and initial vector.",
+      "hypotheses": "The words form a single orbit from the fixed finite binary word 00. The index ranges over the natural numbers including zero. The scalar recurrence and equality are interpreted over the integers.",
+      "reviewer": "site-review-CHqUrn2V_Ui_T075lhWmF0D5goBkNzZ7b97SZXks9Vk",
+      "scope": "This target is the A288476 length equality, also recorded by the archive as repeated in A288473 and A288551. Limiting-word existence, positions, and frequencies are separate questions outside this target.",
+      "source_statement": "OEIS A288476 COMMENTS gives the length conjecture from the seed 00. OFFSET starts at zero and FORMULA supplies the integer recurrence and its three initial values."
+    },
+    "dependencies": "The statement uses Function.iterate and Mathlib LinearRecurrence.mkSol. The proof citation uses the fixed TrureTuring theorem, whose public type is the length equality for the same scanner, fixed word and recurrence.",
+    "domains": "List Bool represents finite binary words with false for 0 and true for 1. The iteration index belongs to the natural numbers and the recurrence values belong to the integers.",
+    "nonvacuity": "The seed is concrete and the scan and integer recurrence independently define total sequences on the natural numbers. The equality is unconditional at every index.",
+    "preparer": "site-publication-5b63ebf1a7565f93234c997064267b57b836ac4a",
+    "reviewer": "site-review-CHqUrn2V_Ui_T075lhWmF0D5goBkNzZ7b97SZXks9Vk",
+    "source_sha256": "24c106c0e82aca7e0669353787606549b278a4fc1f81cea7f4b31456604db2c6",
+    "target_digest": "676478672621e5c1ef698742f7fca865ca011f6616cb3ad38734e27b24210985"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling"
+    ],
+    "locator": "OEIS A288476, revision 8, COMMENTS (%C), the sentence beginning “Conjecture:  a(n) is the number of letters”. The recurrence and initial values are in FORMULA (%F), and OFFSET (%O) gives first index 0.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling proposed the length equality in OEIS A288476. TrureTuring proved it at all nonnegative indices in D5.S1.Words.KimberlingA288476Length.result at 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+    "revision": "5b63ebf1a7565f93234c997064267b57b836ac4a",
+    "sha256": "24c106c0e82aca7e0669353787606549b278a4fc1f81cea7f4b31456604db2c6"
+  },
+  "source_digest": "24c106c0e82aca7e0669353787606549b278a4fc1f81cea7f4b31456604db2c6",
+  "sources": {
+    "README.md": {
+      "sha256": "24c106c0e82aca7e0669353787606549b278a4fc1f81cea7f4b31456604db2c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.LinearRecurrence\nimport Mathlib.Logic.Function.Iterate\n\n/-- One left-to-right pass over the original word, with false for 0 and true for 1. -/\ndef KimberlingA288476Target.scan : List Bool → List Bool\n  | [] => []\n  | false :: false :: tail => [false, true, false, true] ++ KimberlingA288476Target.scan tail\n  | true :: tail => [false, true, true] ++ KimberlingA288476Target.scan tail\n  | false :: tail => false :: KimberlingA288476Target.scan tail\n\n/-- The word after n passes, starting with 00. -/\ndef KimberlingA288476Target.word (n : ℕ) : List Bool :=\n  KimberlingA288476Target.scan^[n] [false, false]\n\ndef KimberlingA288476Target.recurrence : LinearRecurrence ℤ := ⟨3, ![-2, 4, 1]⟩\n\n/-- The OEIS sequence, specified by its integer recurrence and initial values. -/\nnoncomputable def KimberlingA288476Target.sequence : ℕ → ℤ :=\n  KimberlingA288476Target.recurrence.mkSol ![2, 4, 8]\n\n/-- Kimberling's length conjecture for every natural index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ((KimberlingA288476Target.word n).length : ℤ) = KimberlingA288476Target.sequence n\n",
+    "state": "preparing",
+    "target_digest": "676478672621e5c1ef698742f7fca865ca011f6616cb3ad38734e27b24210985"
+  },
+  "target_id": "proposition"
+}
