@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero iterations leave the seed intact and the first pass consumes the pair and emits 0101.",
+      "clause": "seed-and-iteration",
+      "conclusion": "The word at index n is the result of exactly n passes from the seed, as specified by the source.",
+      "definitions": "Function iteration composes the same binary scan once per successor step from the two-false seed.",
+      "dependencies": "The definition uses Function.iterate and the prior local scan definition on finite Boolean lists.",
+      "hypotheses": "The two-symbol seed represents the fixed word 00 in the original conjecture and in both translations.",
+      "nonvacuity": "The two-element Boolean list supplies the seed and iteration gives a word at every index.",
+      "quantifiers": "The orbit is indexed by all natural numbers with index zero denoting the identity iterate.",
+      "scope_and_credit": "Clark Kimberling fixes the seed and mapping in the A288476 conjecture. The Lean orbit uses those parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty input terminates the scan. A singleton zero is copied and a singleton one emits 011.",
+      "clause": "one-pass",
+      "conclusion": "Each branch appends the scan of the remaining input, so newly emitted symbols are used beginning with the next pass.",
+      "definitions": "The pair of false values emits 0101, a true emits 011, and the remaining leading-false case copies one zero.",
+      "dependencies": "The captured A288476 COMMENT supplies the two rules. The archived A288473 StringReplace transcription corroborates the nonoverlapping pass.",
+      "hypotheses": "Each match is made on the unread portion of the original pass input and consumes exactly the symbols that matched.",
+      "nonvacuity": "All possible finite-list heads are covered by the ordered patterns and the recursion uses a strictly shorter input tail.",
+      "quantifiers": "The recursive function handles every finite Boolean list and is applied along the one orbit specified by the conjecture.",
+      "scope_and_credit": "The pass has the fixed source rule set 00 to 0101 and 1 to 011, with the same original-input convention as the documented program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initialization covers indices zero through two, after which the order-three recurrence supplies the next term.",
+      "clause": "initial-terms",
+      "conclusion": "The target sequence has the initial data in FORMULA with the zero offset stated by A288476.",
+      "definitions": "The vector passed to mkSol places the integers 2, 4 and 8 in exactly the source order.",
+      "dependencies": "The sequence uses Mathlib LinearRecurrence.mkSol with the declared order-three integer recurrence.",
+      "hypotheses": "The initial values are prescribed data for the independent scalar sequence defined over the integers.",
+      "nonvacuity": "An integer initial vector together with the monic forward recurrence defines a unique sequence on the natural indices.",
+      "quantifiers": "The three initial conditions specify terms at the distinct natural indices zero, one and two.",
+      "scope_and_credit": "The source for these three exact values is Kimberling’s A288476 FORMULA, with the first index confirmed in OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero, the recurrence computes term three from the three separately prescribed initial terms.",
+      "clause": "integer-recurrence",
+      "conclusion": "The sequence step computes the newest term with coefficients one, four and minus two in descending lag order.",
+      "definitions": "The order-three coefficient vector follows ascending arguments n, n plus one and n plus two.",
+      "dependencies": "Mathlib LinearRecurrence stores coefficients by ascending offsets, accounting for the reversed order relative to the printed lags.",
+      "hypotheses": "Integer arithmetic accommodates the negative coefficient minus two on the oldest of the three preceding terms.",
+      "nonvacuity": "The forward recurrence specifies each new term explicitly using already defined terms, with no division or side conditions.",
+      "quantifiers": "The recurrence computes term n plus three for every natural index n, beginning at n equal to zero.",
+      "scope_and_credit": "Reindexing the recurrence printed in A288476 FORMULA by shifting the output index up by three gives the displayed formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The general equality includes the zeroth word of length two and the first two nonzero iterate indices.",
+      "clause": "universal-length-equality",
+      "conclusion": "The target asserts equality between the length of the actual word at index n and the independent recurrence term at that index.",
+      "definitions": "List.length counts both Boolean symbols once each. The natural length is coerced to the integer codomain.",
+      "dependencies": "The fixed TrureTuring result has the same universal equality and its auxiliary coding is internal to the proof.",
+      "hypotheses": "The proposition uses the one fixed orbit and one independent recurrence, with the natural index as its sole binder.",
+      "nonvacuity": "The list and integer terms are independently defined at each index, making this an unconditional equality of two concrete sequences.",
+      "quantifiers": "The quantifier ranges over every natural number, including zero and both even and odd indices.",
+      "scope_and_credit": "A288476 COMMENTS is Kimberling’s conjecture. The later TrureTuring declaration proves the full positive length equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "072054324851d03710e907e9e020277c60c671e898beed2c9bef881c5d7a3f61",
+  "repository": "lean4human/L4H-20261210-141944-ECC2-oeis-a288476-replacement-iterate-length",
+  "reviewer_operation": "site-review-CHqUrn2V_Ui_T075lhWmF0D5goBkNzZ7b97SZXks9Vk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The captured OEIS A288476 entry contains the one length conjecture in COMMENTS. OFFSET and FORMULA provide the zero start, the three initial values and the recurrence. The frozen manuscript and Lean cover the fixed binary orbit, the original-input scan convention documented for the linked program, and the integer length equality at every natural index. These clauses account for the entire source assertion, including zero and both parities. The fixed later Lean result covers this same equality.",
+  "source_digest": "24c106c0e82aca7e0669353787606549b278a4fc1f81cea7f4b31456604db2c6",
+  "target_id": "proposition"
+}

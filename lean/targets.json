@@ -24,6 +24,30 @@
           "value": "这条等式把替换规则生成的各个词的长度与独立定义的整数数列逐项对应起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The word at index zero is 00. A pass on empty input returns the empty word, and an unmatched leading or trailing zero is copied. Initial terms occupy indices zero, one and two and the recurrence computes the term at index three first.",
+        "correspondence": {
+          "conclusion": "For every natural index, the total length of the word after that many passes, coerced to an integer, is the corresponding term of the independent recurrence.",
+          "correspondence": "Clause pairs use verbatim spans in the frozen README and Target.lean for the seed and iteration, one pass, initial values, recurrence, and universal length equality. The independent source check used the captured OEIS text and the documented replacement program.",
+          "definitions": "The binary scan consumes matched original input from left to right and preserves an unmatched zero. Function iteration defines the words. LinearRecurrence.mkSol independently defines the integer sequence from the indicated coefficients and initial vector.",
+          "hypotheses": "The words form a single orbit from the fixed finite binary word 00. The index ranges over the natural numbers including zero. The scalar recurrence and equality are interpreted over the integers.",
+          "reviewer": "site-review-CHqUrn2V_Ui_T075lhWmF0D5goBkNzZ7b97SZXks9Vk",
+          "scope": "This target is the A288476 length equality, also recorded by the archive as repeated in A288473 and A288551. Limiting-word existence, positions, and frequencies are separate questions outside this target.",
+          "source_statement": "OEIS A288476 COMMENTS gives the length conjecture from the seed 00. OFFSET starts at zero and FORMULA supplies the integer recurrence and its three initial values."
+        },
+        "dependencies": "The statement uses Function.iterate and Mathlib LinearRecurrence.mkSol. The proof citation uses the fixed TrureTuring theorem, whose public type is the length equality for the same scanner, fixed word and recurrence.",
+        "domains": "List Bool represents finite binary words with false for 0 and true for 1. The iteration index belongs to the natural numbers and the recurrence values belong to the integers.",
+        "evidence": {
+          "audit_sha256": "79e27340585ccda3bcada4c74592a0d6f8ecdd4bbe7b5436e6c09cd36e37ec89",
+          "owner_pull_request": 1,
+          "proposal_sha256": "072054324851d03710e907e9e020277c60c671e898beed2c9bef881c5d7a3f61"
+        },
+        "nonvacuity": "The seed is concrete and the scan and integer recurrence independently define total sequences on the natural numbers. The equality is unconditional at every index.",
+        "preparer": "site-publication-5b63ebf1a7565f93234c997064267b57b836ac4a",
+        "reviewer": "site-review-CHqUrn2V_Ui_T075lhWmF0D5goBkNzZ7b97SZXks9Vk",
+        "source_sha256": "24c106c0e82aca7e0669353787606549b278a4fc1f81cea7f4b31456604db2c6",
+        "target_digest": "676478672621e5c1ef698742f7fca865ca011f6616cb3ad38734e27b24210985"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "5b63ebf1a7565f93234c997064267b57b836ac4a",
         "sha256": "24c106c0e82aca7e0669353787606549b278a4fc1f81cea7f4b31456604db2c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "676478672621e5c1ef698742f7fca865ca011f6616cb3ad38734e27b24210985"
     }
   }
